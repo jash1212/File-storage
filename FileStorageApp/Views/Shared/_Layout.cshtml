@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Cloud Storage</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mono: {
+                            50: "#f5f5f5",
+                            100: "#e5e5e5",
+                            200: "#d4d4d4",
+                            300: "#a3a3a3",
+                            400: "#737373",
+                            500: "#525252",
+                            600: "#404040",
+                            700: "#262626",
+                            800: "#171717",
+                            900: "#0a0a0a",
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+
+<body class="bg-mono-50 text-mono-900">
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="bg-white border-b border-mono-200">
+
+    <nav class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+
+        <!-- Left -->
+        <div class="flex items-center gap-6">
+
+            <a asp-controller="File"
+               asp-action="Index"
+               class="text-lg font-semibold tracking-tight">
+
+                CloudDrive
+
+            </a>
+
+            <a asp-controller="File"
+               asp-action="Index"
+               class="text-sm text-mono-700 hover:text-black">
+
+                My Files
+
+            </a>
+
+            <a asp-controller="File"
+               asp-action="Upload"
+               class="text-sm text-mono-700 hover:text-black">
+
+                Upload
+
+            </a>
+
+        </div>
+
+
+        <!-- Right -->
+
+        <div class="text-sm text-mono-700">
+
+            <partial name="_LoginPartial" />
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+
+    @RenderBody()
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-mono-200 bg-white">
+
+    <div class="max-w-6xl mx-auto px-6 py-4 text-center text-xs text-mono-500">
+
+        Cloud Storage App © 2026
+
+    </div>
+
+</footer>
+
+
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

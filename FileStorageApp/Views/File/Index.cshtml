@@ -1,0 +1,280 @@
+@model IEnumerable<FileStorageApp.Models.FileRecord>
+
+<div class="space-y-8">
+
+
+<!-- HEADER -->
+
+<div class="flex justify-between items-center">
+
+<h2 class="text-xl font-semibold">
+Cloud Storage
+</h2>
+
+
+<div class="flex gap-2">
+
+<a href="/File/Upload?folderId=@ViewBag.FolderId"
+class="bg-black text-white px-4 py-2 text-sm rounded-md hover:bg-mono-800">
+
+Upload
+
+</a>
+
+@if (ViewBag.FolderId != null)
+{
+<a href="/File"
+class="border border-mono-300 px-4 py-2 text-sm rounded-md hover:bg-mono-100">
+
+Back
+
+</a>
+}
+
+</div>
+
+</div>
+
+
+
+<!-- CREATE FOLDER -->
+
+<div class="bg-white border border-mono-200 rounded-lg p-4">
+
+<form method="post"
+action="/File/CreateFolder"
+class="flex gap-3">
+
+<input name="folderName"
+placeholder="New folder name"
+required
+class="border border-mono-300 rounded-md px-3 py-2 text-sm w-64
+focus:outline-none focus:border-black" />
+
+<button
+class="bg-black text-white px-4 py-2 text-sm rounded-md hover:bg-mono-800">
+
+Create Folder
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<!-- FOLDERS -->
+
+<div>
+
+<h3 class="text-sm font-semibold text-mono-600 mb-3">
+Folders
+</h3>
+
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+@foreach (var f in ((IEnumerable<dynamic>)ViewBag.Folders)
+.OrderBy(x => x.FolderName))
+{
+
+<div class="bg-white border border-mono-200 rounded-lg p-4 text-center
+hover:shadow-sm transition">
+
+<div class="text-3xl mb-2">
+📁
+</div>
+
+<div class="text-sm font-medium mb-3">
+@f.FolderName
+</div>
+
+
+<div class="flex justify-center gap-2 mb-2">
+
+<a
+href="/File?folderId=@f.Id"
+class="text-xs border border-mono-300 px-2 py-1 rounded hover:bg-mono-100">
+
+Open
+
+</a>
+
+<a
+href="/File/DeleteFolder/@f.Id"
+class="text-xs border border-mono-300 px-2 py-1 rounded hover:bg-mono-100">
+
+Delete
+
+</a>
+
+</div>
+
+
+<form method="post"
+action="/File/RenameFolder"
+class="space-y-1">
+
+<input type="hidden"
+name="id"
+value="@f.Id" />
+
+<input name="newName"
+placeholder="Rename"
+class="border border-mono-300 rounded px-2 py-1 text-xs w-full
+focus:outline-none focus:border-black" />
+
+<button
+class="w-full text-xs border border-mono-300 py-1 rounded
+hover:bg-mono-100">
+
+Rename
+
+</button>
+
+</form>
+
+</div>
+
+}
+
+</div>
+
+</div>
+
+
+
+<!-- FILES -->
+
+<div>
+
+<h3 class="text-sm font-semibold text-mono-600 mb-3">
+Files
+</h3>
+
+
+<div class="bg-white border border-mono-200 rounded-lg overflow-hidden">
+
+<table class="w-full text-sm">
+
+<thead class="bg-mono-100 text-mono-700">
+
+<tr>
+
+<th class="text-left px-3 py-2">Preview</th>
+<th class="text-left px-3 py-2">Name</th>
+<th class="text-left px-3 py-2">Size</th>
+<th class="text-left px-3 py-2">Date</th>
+<th class="text-left px-3 py-2">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+@foreach (var file in Model)
+{
+
+<tr class="border-t border-mono-200 hover:bg-mono-50">
+
+<td class="px-3 py-2">
+
+@if (file.FileType == ".jpg"
+|| file.FileType == ".png"
+|| file.FileType == ".jpeg")
+{
+<img src="@file.FilePath"
+class="w-14 h-14 object-cover border border-mono-200 rounded" />
+}
+
+</td>
+
+
+<td class="px-3 py-2">
+@file.FileName
+</td>
+
+
+<td class="px-3 py-2">
+@(file.FileSize / 1024) KB
+</td>
+
+
+<td class="px-3 py-2">
+@file.UploadDate.ToString("dd MMM yyyy")
+</td>
+
+
+<td class="px-3 py-2 space-y-1">
+
+<div class="flex gap-1 flex-wrap">
+
+<a
+href="/File/Download/@file.Id"
+class="text-xs border border-mono-300 px-2 py-1 rounded hover:bg-mono-100">
+
+Download
+
+</a>
+
+<a
+href="/File/Delete/@file.Id"
+class="text-xs border border-mono-300 px-2 py-1 rounded hover:bg-mono-100">
+
+Delete
+
+</a>
+
+<a
+target="_blank"
+href="@file.FilePath"
+class="text-xs border border-mono-300 px-2 py-1 rounded hover:bg-mono-100">
+
+Preview
+
+</a>
+
+</div>
+
+
+<form method="post"
+action="/File/Rename"
+class="space-y-1">
+
+<input type="hidden"
+name="id"
+value="@file.Id" />
+
+<input name="newName"
+placeholder="Rename"
+class="border border-mono-300 rounded px-2 py-1 text-xs w-full
+focus:outline-none focus:border-black" />
+
+<button
+class="w-full text-xs border border-mono-300 py-1 rounded
+hover:bg-mono-100">
+
+Rename
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+</div>

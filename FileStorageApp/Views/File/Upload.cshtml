@@ -1,0 +1,202 @@
+<div class="max-w-3xl mx-auto space-y-6">
+
+
+<!-- HEADER -->
+
+<div class="flex justify-between items-center">
+
+<h2 class="text-xl font-semibold">
+Upload Files
+</h2>
+
+<a href="/File"
+class="border border-mono-300 px-4 py-2 text-sm rounded-md hover:bg-mono-100">
+
+Back
+
+</a>
+
+</div>
+
+
+
+<!-- CARD -->
+
+<div class="bg-white border border-mono-200 rounded-lg p-6 space-y-6">
+
+
+<!-- DROP ZONE -->
+
+<div id="dropZone"
+class="border-2 border-dashed border-mono-300 rounded-lg p-12 text-center
+cursor-pointer hover:bg-mono-50 transition">
+
+<div class="text-lg font-medium">
+Drag & Drop Files
+</div>
+
+<div class="text-sm text-mono-500 mt-1">
+or click to select files
+</div>
+
+</div>
+
+
+<input type="file"
+id="files"
+multiple
+hidden />
+
+
+<!-- PROGRESS -->
+
+<div>
+
+<div class="w-full h-6 bg-mono-200 rounded-md overflow-hidden">
+
+<div id="progressBar"
+class="h-6 bg-black text-white text-xs flex items-center justify-center"
+style="width:0%">
+
+0%
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const dropZone =
+document.getElementById("dropZone");
+
+dropZone.onclick = () =>
+document.getElementById("files").click();
+
+
+dropZone.addEventListener(
+"dragover",
+e => {
+e.preventDefault();
+dropZone.classList.add("bg-mono-100");
+});
+
+
+dropZone.addEventListener(
+"dragleave",
+e => {
+dropZone.classList.remove("bg-mono-100");
+});
+
+
+dropZone.addEventListener(
+"drop",
+e => {
+
+e.preventDefault();
+
+dropZone.classList.remove("bg-mono-100");
+
+uploadFiles(
+e.dataTransfer.files
+);
+
+});
+
+
+document
+.getElementById("files")
+.addEventListener(
+"change",
+e => {
+
+uploadFiles(
+e.target.files
+);
+
+});
+
+
+function uploadFiles(files){
+
+let formData =
+new FormData();
+
+for(let file of files)
+formData.append(
+"files",
+file
+);
+
+
+let params =
+new URLSearchParams(
+window.location.search
+);
+
+let folderId =
+params.get("folderId");
+
+
+let url =
+"/File/Upload";
+
+if(folderId)
+url += "?folderId=" + folderId;
+
+
+let xhr =
+new XMLHttpRequest();
+
+xhr.open(
+"POST",
+url,
+true
+);
+
+
+xhr.upload.onprogress =
+e => {
+
+let percent =
+(e.loaded/e.total)*100;
+
+let bar =
+document.getElementById(
+"progressBar");
+
+bar.style.width =
+percent + "%";
+
+bar.innerText =
+Math.round(percent) + "%";
+
+};
+
+
+xhr.onload = function(){
+
+if(folderId)
+location.href =
+"/File?folderId=" +
+folderId;
+else
+location.href =
+"/File";
+
+};
+
+
+xhr.send(formData);
+
+}
+
+</script>   

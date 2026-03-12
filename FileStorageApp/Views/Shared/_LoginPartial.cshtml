@@ -1,0 +1,66 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav">
+
+@if (SignInManager.IsSignedIn(User))
+{
+
+<li class="nav-item me-2">
+
+<span class="navbar-text text-light">
+
+👤 @UserManager.GetUserName(User)
+
+</span>
+
+</li>
+
+<li class="nav-item">
+
+<form method="post"
+      asp-area="Identity"
+      asp-page="/Account/Logout">
+
+<button class="btn btn-outline-light btn-sm">
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+}
+else
+{
+
+<li class="nav-item me-2">
+
+<a class="btn btn-outline-light btn-sm"
+   asp-area="Identity"
+   asp-page="/Account/Login">
+
+Login
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="btn btn-primary btn-sm"
+   asp-area="Identity"
+   asp-page="/Account/Register">
+
+Register
+
+</a>
+
+</li>
+
+}
+
+</ul>
